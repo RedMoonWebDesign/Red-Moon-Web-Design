@@ -1,8 +1,9 @@
 {
     "layout": "layouts/post.html",
     "tags": "post",
+    "eleventyExcludeFromCollections": true,
     "eleventyComputed": {
         "preloadImg": "{{ image }}",
-        "permalink": "/blog/{{ url | slugify }}/index.html"
+        "permalink": false
     }
 }

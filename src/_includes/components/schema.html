@@ -1,0 +1,157 @@
+{#
+  Sitewide JSON-LD, included once from layouts/base.html.
+  Page types come from front matter:
+    schemaType: town      plus town: "Bowie" and county: "Montague County"
+    schemaType: county    plus county: "Montague County"
+    schemaType: service | pricing | about | contact | collection
+  Anything else is a plain WebPage. Posts under /blog/ also get BlogPosting.
+  /locations/ is skipped because it carries its own block.
+#}
+{% if page.url and page.url != "/locations/" %}
+{% set home = client.domain + "/" %}
+{% set pageUrl = client.domain + page.url %}
+{% set bizId = client.domain + "/#business" %}
+{% set siteId = client.domain + "/#website" %}
+{% set isPost = page.url.indexOf("/blog/") == 0 and page.url != "/blog/" %}
+{% set pageType = "WebPage" %}
+{% if schemaType == "about" %}{% set pageType = "AboutPage" %}{% endif %}
+{% if schemaType == "contact" %}{% set pageType = "ContactPage" %}{% endif %}
+{% if schemaType == "collection" %}{% set pageType = "CollectionPage" %}{% endif %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ProfessionalService",
+      "@id": {{ bizId | dump | safe }},
+      "name": {{ client.name | dump | safe }},
+      "url": {{ home | dump | safe }},
+      "telephone": {{ client.phoneFormatted | dump | safe }},
+      "email": {{ client.email | dump | safe }},
+      "image": {{ (client.domain + "/assets/images/og-default.png") | dump | safe }},
+      "logo": {{ (client.domain + "/assets/svgs/logo-black.svg") | dump | safe }},
+      "founder": { "@type": "Person", "name": "Jerad Rhone" },
+      "knowsAbout": ["Web design for home service businesses", "Web design for trades", "Local SEO", "Google Business Profile management"],
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": {{ client.address.city | dump | safe }},
+        "addressRegion": {{ client.address.state | dump | safe }},
+        "postalCode": {{ client.address.zip | dump | safe }},
+        "addressCountry": {{ client.address.country | dump | safe }}
+      },
+      "areaServed": [
+        { "@type": "AdministrativeArea", "name": "Montague County, TX" },
+        { "@type": "AdministrativeArea", "name": "Wise County, TX" },
+        { "@type": "AdministrativeArea", "name": "Cooke County, TX" },
+        { "@type": "AdministrativeArea", "name": "Wichita County, TX" },
+        { "@type": "AdministrativeArea", "name": "Clay County, TX" },
+        { "@type": "AdministrativeArea", "name": "Jack County, TX" },
+        { "@type": "AdministrativeArea", "name": "Denton County, TX" }
+      ],
+      "sameAs": [ {{ client.socials.facebook | dump | safe }} ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": {{ siteId | dump | safe }},
+      "url": {{ home | dump | safe }},
+      "name": {{ client.name | dump | safe }},
+      "publisher": { "@id": {{ bizId | dump | safe }} }
+    },
+    {
+      "@type": {{ pageType | dump | safe }},
+      "@id": {{ (pageUrl + "#webpage") | dump | safe }},
+      "url": {{ pageUrl | dump | safe }},
+      "name": {{ (title or client.name) | dump | safe }},
+      "description": {{ (description or "") | dump | safe }},
+      "isPartOf": { "@id": {{ siteId | dump | safe }} },
+      "about": { "@id": {{ bizId | dump | safe }} }
+    }
+    {% if page.url != "/" %}
+    ,{
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": {{ home | dump | safe }} }
+        {% if schemaType == "town" %}
+        ,{ "@type": "ListItem", "position": 2, "name": "Locations", "item": {{ (client.domain + "/locations/") | dump | safe }} }
+        ,{ "@type": "ListItem", "position": 3, "name": {{ (town + ", TX") | dump | safe }}, "item": {{ pageUrl | dump | safe }} }
+        {% elif schemaType == "county" %}
+        ,{ "@type": "ListItem", "position": 2, "name": "Locations", "item": {{ (client.domain + "/locations/") | dump | safe }} }
+        ,{ "@type": "ListItem", "position": 3, "name": {{ (county + ", TX") | dump | safe }}, "item": {{ pageUrl | dump | safe }} }
+        {% else %}
+        ,{ "@type": "ListItem", "position": 2, "name": {{ (breadcrumb or title or "Page") | dump | safe }}, "item": {{ pageUrl | dump | safe }} }
+        {% endif %}
+      ]
+    }
+    {% endif %}
+    {% if schemaType == "town" %}
+    ,{
+      "@type": "Service",
+      "@id": {{ (pageUrl + "#service") | dump | safe }},
+      "name": {{ ("Web Design in " + town + ", TX") | dump | safe }},
+      "serviceType": "Web design",
+      "url": {{ pageUrl | dump | safe }},
+      "provider": { "@id": {{ bizId | dump | safe }} },
+      "areaServed": {
+        "@type": "City",
+        "name": {{ (town + ", TX") | dump | safe }},
+        "containedInPlace": { "@type": "AdministrativeArea", "name": {{ (county + ", TX") | dump | safe }} }
+      },
+      "audience": { "@type": "BusinessAudience", "audienceType": "Home service businesses and trades" }
+    }
+    {% endif %}
+    {% if schemaType == "county" %}
+    ,{
+      "@type": "Service",
+      "@id": {{ (pageUrl + "#service") | dump | safe }},
+      "name": {{ ("Web Design in " + county + ", TX") | dump | safe }},
+      "serviceType": "Web design",
+      "url": {{ pageUrl | dump | safe }},
+      "provider": { "@id": {{ bizId | dump | safe }} },
+      "areaServed": { "@type": "AdministrativeArea", "name": {{ (county + ", TX") | dump | safe }} },
+      "audience": { "@type": "BusinessAudience", "audienceType": "Home service businesses and trades" }
+    }
+    {% endif %}
+    {% if schemaType == "service" %}
+    ,{
+      "@type": "Service",
+      "@id": {{ (pageUrl + "#service") | dump | safe }},
+      "name": {{ (serviceName or "Web design") | dump | safe }},
+      "serviceType": {{ (serviceName or "Web design") | dump | safe }},
+      "description": {{ description | dump | safe }},
+      "url": {{ pageUrl | dump | safe }},
+      "provider": { "@id": {{ bizId | dump | safe }} },
+      "areaServed": "North Texas",
+      "audience": { "@type": "BusinessAudience", "audienceType": "Home service businesses and trades" }
+    }
+    {% endif %}
+    {% if schemaType == "pricing" %}
+    ,{
+      "@type": "Service",
+      "@id": {{ (pageUrl + "#service") | dump | safe }},
+      "name": "Website and local SEO plans",
+      "url": {{ pageUrl | dump | safe }},
+      "provider": { "@id": {{ bizId | dump | safe }} },
+      "areaServed": "North Texas",
+      "offers": [
+        { "@type": "Offer", "name": "Ownership", "description": "Up to 10 custom pages. $2,500 plus $20 per month hosting.", "price": 2500, "priceCurrency": "USD" },
+        { "@type": "Offer", "name": "Local Presence", "description": "Up to 10 custom pages, $0 down.", "priceSpecification": { "@type": "UnitPriceSpecification", "price": 150, "priceCurrency": "USD", "unitCode": "MON" } },
+        { "@type": "Offer", "name": "Local SEO Starter", "description": "Local Presence plus local SEO, $0 down.", "priceSpecification": { "@type": "UnitPriceSpecification", "price": 750, "priceCurrency": "USD", "unitCode": "MON" } },
+        { "@type": "Offer", "name": "Full SEO", "description": "Ongoing SEO.", "priceSpecification": { "@type": "UnitPriceSpecification", "minPrice": 1150, "maxPrice": 1650, "priceCurrency": "USD", "unitCode": "MON" } }
+      ]
+    }
+    {% endif %}
+    {% if isPost %}
+    ,{
+      "@type": "BlogPosting",
+      "headline": {{ (title or "") | dump | safe }},
+      "description": {{ (description or "") | dump | safe }},
+      "mainEntityOfPage": { "@id": {{ (pageUrl + "#webpage") | dump | safe }} },
+      {% if date %}"datePublished": {{ (date | isoDate) | dump | safe }},{% endif %}
+      "author": { "@type": "Person", "name": {{ (author or "Jerad Rhone") | dump | safe }} },
+      "publisher": { "@id": {{ bizId | dump | safe }} }
+    }
+    {% endif %}
+  ]
+}
+</script>
+{% endif %}

@@ -1,0 +1,300 @@
+/*-- -------------------------- -->
+<---        Banner Intro        -->
+<--- -------------------------- -*/
+
+@media only screen and (min-width: 0rem) {
+    #banner-310 .cs-text {
+        margin: 0 auto;
+        text-align: center;
+        color: var(--bodyTextColorWhite);
+    }
+}
+
+/*-- -------------------------- -->
+<---         Locations          -->
+<--- -------------------------- -*/
+
+/* Mobile - 360px */
+@media only screen and (min-width: 0rem) {
+    #locations-1844 {
+        padding: var(--sectionPadding);
+        position: relative;
+        z-index: 1;
+
+        .cs-container {
+            width: 100%;
+            max-width: calc(1280/16 * 1rem);
+            margin: auto;
+            display: flex;
+            flex-direction: column;
+            /* 64px - 96px between county groups */
+            gap: clamp(4rem, 8vw, 6rem);
+        }
+
+        .cs-group {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            /* 32px - 48px */
+            gap: clamp(2rem, 4vw, 3rem);
+        }
+
+        /* header borrowed from #stats-2594 on the home page */
+        .cs-content {
+            margin: 0;
+            text-align: left;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .cs-title,
+        .cs-text {
+            text-align: inherit;
+        }
+
+        .cs-text {
+            margin: 0;
+        }
+
+        .cs-card-group {
+            width: 100%;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            /* 16px - 20px */
+            gap: clamp(1rem, 2vw, 1.25rem);
+        }
+
+        .cs-item {
+            text-align: center;
+            list-style: none;
+            /* 2 per row on mobile */
+            width: calc((100% - clamp(1rem, 2vw, 1.25rem)) / 2);
+            box-sizing: border-box;
+            /* 24px - 32px top & bottom */
+            padding: clamp(1.5rem, 3vw, 2rem) calc(16/16 * 1rem);
+            background-color: #f7f7f7;
+            border-radius: calc(4/16 * 1rem);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: calc(8/16 * 1rem);
+        }
+
+        .cs-county-group .cs-item {
+            width: 100%;
+            padding: clamp(2rem, 4vw, 2.5rem) calc(24/16 * 1rem);
+        }
+
+        .cs-h3 {
+            /* 18px - 22px */
+            font-size: clamp(1.125rem, 2vw, 1.375rem);
+            font-weight: 500;
+            line-height: 1.2em;
+            margin: 0;
+            color: var(--headerColor);
+        }
+
+        /* any link in a card heading: same size as the other names, tan + underline on hover */
+        .cs-title a,
+        .cs-item-text a,
+        .cs-item-link,
+        .cs-h3 a {
+            /* match the other town names (global a sets 16px) */
+            font-size: inherit;
+            line-height: inherit;
+            color: inherit;
+            text-decoration: underline;
+            text-decoration-color: var(--primary);
+            text-decoration-thickness: 2px;
+            text-underline-offset: 0.2em;
+            transition: color .3s;
+
+            &:hover,
+            &:focus-visible {
+                color: var(--primary);
+                text-decoration: underline;
+            }
+        }
+
+        .cs-item-text {
+            font-size: clamp(0.875rem, 1.6vw, 1rem);
+            line-height: 1.5em;
+            margin: 0;
+            color: var(--bodyTextColor);
+        }
+    }
+}
+
+/* Tablet - 768px */
+@media only screen and (min-width: 48rem) {
+    #locations-1844 {
+        .cs-content {
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: calc(64/16 * 1rem);
+        }
+
+        .cs-title {
+            margin-bottom: 0;
+        }
+
+        .cs-flex,
+        .cs-text {
+            width: 50%;
+            max-width: calc(613/16 * 1rem);
+        }
+
+        /* 3 per row */
+        .cs-item {
+            width: calc((100% - 2 * clamp(1rem, 2vw, 1.25rem)) / 3);
+        }
+
+        /* counties: 2 per row */
+        .cs-county-group .cs-item {
+            width: calc((100% - clamp(1rem, 2vw, 1.25rem)) / 2);
+        }
+    }
+}
+
+/* Desktop - 1024px */
+@media only screen and (min-width: 64rem) {
+    #locations-1844 {
+        /* 4 per row */
+        .cs-item {
+            width: calc((100% - 3 * clamp(1rem, 2vw, 1.25rem)) / 4);
+        }
+
+        .cs-county-group .cs-item {
+            width: calc((100% - 2 * clamp(1rem, 2vw, 1.25rem)) / 3);
+        }
+    }
+}
+
+/* Dark Mode */
+@media only screen and (min-width: 0rem) {
+    body.dark-mode {
+        #locations-1844 {
+            .cs-item {
+                background-color: var(--medium);
+            }
+
+            .cs-title,
+            .cs-text,
+            .cs-h3,
+            .cs-item-text {
+                color: var(--bodyTextColorWhite);
+            }
+        }
+    }
+}
+
+/*-- -------------------------- -->
+<---     Travel and Services    -->
+<--- -------------------------- -*/
+
+/* Mobile - 360px */
+@media only screen and (min-width: 0rem) {
+    #area-info {
+        padding: var(--sectionPadding);
+        background-color: #f7f7f7;
+
+        .cs-container {
+            width: 100%;
+            max-width: calc(1280/16 * 1rem);
+            margin: auto;
+            display: flex;
+            flex-direction: column;
+            /* 48px - 64px */
+            gap: clamp(3rem, 6vw, 4rem);
+        }
+
+        .cs-column {
+            width: 100%;
+        }
+
+        .cs-title {
+            /* 25px - 31px, smaller than the main section titles */
+            font-size: clamp(1.5625rem, 3vw, 1.9375rem);
+        }
+
+        .cs-text {
+            margin: 0;
+        }
+
+        .cs-ul {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            gap: calc(16/16 * 1rem);
+        }
+
+        .cs-li {
+            list-style: none;
+            font-size: var(--bodyFontSize);
+            line-height: 1.5em;
+            color: var(--bodyTextColor);
+        }
+
+        .cs-link {
+            font-weight: 700;
+            color: var(--headerColor);
+            text-decoration: underline;
+            text-decoration-color: var(--primary);
+            text-underline-offset: 0.2em;
+            transition: color .3s;
+
+            &:hover {
+                color: var(--primary);
+            }
+        }
+    }
+}
+
+/* Tablet - 768px */
+@media only screen and (min-width: 48rem) {
+    #area-info {
+        .cs-container {
+            flex-direction: row;
+            justify-content: space-between;
+            gap: calc(64/16 * 1rem);
+        }
+
+        .cs-column {
+            width: 50%;
+            max-width: calc(613/16 * 1rem);
+        }
+    }
+}
+
+/* Dark Mode */
+@media only screen and (min-width: 0rem) {
+    body.dark-mode {
+        #area-info {
+            background-color: rgba(0, 0, 0, .2);
+
+            .cs-title,
+            .cs-text,
+            .cs-li,
+            .cs-link {
+                color: var(--bodyTextColorWhite);
+            }
+        }
+    }
+}
+
+/* town links inside the county cards: black on light, white on dark */
+#locations-1844 .cs-item-text a {
+    color: var(--headerColor);
+}
+
+body.dark-mode #locations-1844 .cs-item-text a {
+    color: var(--bodyTextColorWhite);
+}

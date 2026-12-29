@@ -1,0 +1,265 @@
+---
+title: "Web Design Service Areas in North Texas | Red Moon Web Design"
+description: "Hand-coded websites and local SEO from Bowie, TX. Find your town: Bowie, Nocona, Decatur, Bridgeport, Gainesville, Wichita Falls and more."
+permalink: "/locations/"
+---
+
+{% extends "layouts/base.html" %}
+
+{% block head %}
+    <link rel="stylesheet" href="/assets/css/{{ page.fileSlug }}.css">
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    { "@type": "ListItem", "position": 1, "name": "Home", "item": "{{ client.domain }}/" },
+                    { "@type": "ListItem", "position": 2, "name": "Locations", "item": "{{ client.domain }}/locations/" }
+                ]
+            },
+            {
+                "@type": "CollectionPage",
+                "@id": "{{ client.domain }}/locations/",
+                "url": "{{ client.domain }}/locations/",
+                "name": "Web Design Service Areas in North Texas",
+                "about": { "@id": "{{ client.domain }}/#business" },
+                "mainEntity": {
+                    "@type": "ItemList",
+                    "itemListElement": [
+                        { "@type": "ListItem", "position": 1, "name": "Web Design in Bowie, TX", "url": "{{ client.domain }}/web-design-bowie-texas/" },
+                        { "@type": "ListItem", "position": 2, "name": "Web Design in Nocona, TX", "url": "{{ client.domain }}/web-design-nocona-texas/" },
+                        { "@type": "ListItem", "position": 3, "name": "Web Design in Decatur, TX", "url": "{{ client.domain }}/web-design-decatur-texas/" },
+                        { "@type": "ListItem", "position": 4, "name": "Web Design in Bridgeport, TX", "url": "{{ client.domain }}/bridgeport-web-design/" },
+                        { "@type": "ListItem", "position": 5, "name": "Web Design in Gainesville, TX", "url": "{{ client.domain }}/web-designer-gainesville-texas/" },
+                        { "@type": "ListItem", "position": 6, "name": "Web Design in Wichita Falls, TX", "url": "{{ client.domain }}/web-design-wichita-falls-texas/" },
+                        { "@type": "ListItem", "position": 7, "name": "Web Design in Saint Jo, TX", "url": "{{ client.domain }}/web-design-saint-jo-texas/" },
+                        { "@type": "ListItem", "position": 8, "name": "Web Design in Muenster, TX", "url": "{{ client.domain }}/web-design-muenster-texas/" },
+                        { "@type": "ListItem", "position": 9, "name": "Web Design in Henrietta, TX", "url": "{{ client.domain }}/web-design-henrietta-texas/" },
+                        { "@type": "ListItem", "position": 10, "name": "Web Design in Burkburnett, TX", "url": "{{ client.domain }}/web-design-burkburnett-texas/" },
+                        { "@type": "ListItem", "position": 11, "name": "Web Design in Iowa Park, TX", "url": "{{ client.domain }}/web-design-iowa-park-texas/" },
+                        { "@type": "ListItem", "position": 12, "name": "Web Design in Jacksboro, TX", "url": "{{ client.domain }}/web-design-jacksboro-texas/" },
+                        { "@type": "ListItem", "position": 13, "name": "Web Design in Montague County, TX", "url": "{{ client.domain }}/web-design-montague-county-texas/" },
+                        { "@type": "ListItem", "position": 14, "name": "Web Design in Wise County, TX", "url": "{{ client.domain }}/web-design-wise-county-texas/" },
+                        { "@type": "ListItem", "position": 15, "name": "Web Design in Cooke County, TX", "url": "{{ client.domain }}/web-design-cooke-county-texas/" },
+                        { "@type": "ListItem", "position": 16, "name": "Web Design in Wichita County, TX", "url": "{{ client.domain }}/web-design-wichita-county-texas/" },
+                        { "@type": "ListItem", "position": 17, "name": "Web Design in Clay County, TX", "url": "{{ client.domain }}/web-design-clay-county-texas/" },
+                        { "@type": "ListItem", "position": 18, "name": "Web Design in Jack County, TX", "url": "{{ client.domain }}/web-design-jack-county-texas/" },
+                        { "@type": "ListItem", "position": 19, "name": "Web Design in Denton County, TX", "url": "{{ client.domain }}/web-design-denton-county-texas/" }
+                    ]
+                }
+            },
+            {
+                "@type": "ProfessionalService",
+                "@id": "{{ client.domain }}/#business",
+                "name": "{{ client.name }}",
+                "url": "{{ client.domain }}/",
+                "telephone": "{{ client.phoneFormatted }}",
+                "email": "{{ client.email }}",
+                "address": {
+                    "@type": "PostalAddress",
+                    "addressLocality": "{{ client.address.city }}",
+                    "addressRegion": "{{ client.address.state }}",
+                    "postalCode": "{{ client.address.zip }}",
+                    "addressCountry": "{{ client.address.country }}"
+                },
+                "areaServed": [
+                    { "@type": "AdministrativeArea", "name": "Montague County, TX" },
+                    { "@type": "AdministrativeArea", "name": "Wise County, TX" },
+                    { "@type": "AdministrativeArea", "name": "Cooke County, TX" },
+                    { "@type": "AdministrativeArea", "name": "Wichita County, TX" },
+                    { "@type": "AdministrativeArea", "name": "Clay County, TX" },
+                    { "@type": "AdministrativeArea", "name": "Jack County, TX" },
+                    { "@type": "AdministrativeArea", "name": "Denton County, TX" }
+                ]
+            }
+        ]
+    }
+    </script>
+{% endblock %}
+
+{% block body %}
+
+    <!-- ============================================ -->
+    <!--                   Banner                     -->
+    <!-- ============================================ -->
+
+    <div id="banner-310">
+        <div class="cs-container">
+            <h1 class="cs-int-title">Web Design Across North Texas</h1>
+            <p class="cs-text">
+                Red Moon builds your trade or small business a hand-coded website and handles local SEO, so people nearby can see your work and call you. Find your town below.
+            </p>
+            <div class="cs-breadcrumbs">
+                <a href="/" class="cs-link">Home</a>
+                <a href="/locations/" class="cs-link cs-active">Locations</a>
+            </div>
+        </div>
+        <!--Background Image-->
+        <picture class="cs-background">
+            <!--Mobile Image-->
+            <source media="(max-width: 600px)" srcset="{% getUrl "/assets/images/redpinetreebackground.jpg" | resize({ width: 640, height: 600 }) | avif %}" type="image/avif">
+            <source media="(max-width: 600px)" srcset="{% getUrl "/assets/images/redpinetreebackground.jpg" | resize({ width: 640, height: 600 }) | webp %}" type="image/webp">
+            <source media="(max-width: 600px)" srcset="{% getUrl "/assets/images/redpinetreebackground.jpg" | resize({ width: 640, height: 600 }) | jpeg %}" type="image/jpeg">
+            <!--Tablet Image-->
+            <source media="(max-width: 1024px)" srcset="{% getUrl "/assets/images/redpinetreebackground.jpg" | resize({ width: 2048, height: 942 }) | avif %}" type="image/avif">
+            <source media="(max-width: 1024px)" srcset="{% getUrl "/assets/images/redpinetreebackground.jpg" | resize({ width: 2048, height: 942 }) | webp %}" type="image/webp">
+            <source media="(max-width: 1024px)" srcset="{% getUrl "/assets/images/redpinetreebackground.jpg" | resize({ width: 2048, height: 942 }) | jpeg %}" type="image/jpeg">
+            <!--Desktop Image-->
+            <source media="(min-width: 1024px)" srcset="{% getUrl "/assets/images/redpinetreebackground.jpg" | resize({ width: 2500, height: 628 }) | avif %}" type="image/avif">
+            <source media="(min-width: 1024px)" srcset="{% getUrl "/assets/images/redpinetreebackground.jpg" | resize({ width: 2500, height: 628 }) | webp %}" type="image/webp">
+            <source media="(min-width: 1024px)" srcset="{% getUrl "/assets/images/redpinetreebackground.jpg" | resize({ width: 2500, height: 628 }) | jpeg %}" type="image/jpeg">
+            <img src="{% getUrl "/assets/images/redpinetreebackground.jpg" | resize({ width: 2500, height: 628 }) | jpeg %}" alt="" aria-hidden="true" width="1920" height="482" loading="eager" decoding="async">
+        </picture>
+    </div>
+
+    <!-- ============================================ -->
+    <!--                  Locations                   -->
+    <!-- ============================================ -->
+
+    <section id="locations-1844">
+        <div class="cs-container">
+
+            <!-- Montague County -->
+            <div class="cs-group">
+                <div class="cs-content">
+                    <div class="cs-flex">
+                        <span class="cs-topper">Red Moon's Home County</span>
+                        <h2 class="cs-title"><a href="/web-design-montague-county-texas/">Montague County</a></h2>
+                    </div>
+                    <p class="cs-text">
+                        Red Moon is based in Bowie, so this is home ground.
+                    </p>
+                </div>
+                <ul class="cs-card-group">
+                    <li class="cs-item"><h3 class="cs-h3"><a href="/web-design-bowie-texas/" class="cs-item-link">Bowie</a></h3></li>
+                    <li class="cs-item"><h3 class="cs-h3"><a href="/web-design-nocona-texas/" class="cs-item-link">Nocona</a></h3></li>
+                    <li class="cs-item"><h3 class="cs-h3"><a href="/web-design-saint-jo-texas/" class="cs-item-link">Saint Jo</a></h3></li>
+                    <li class="cs-item"><h3 class="cs-h3">Sunset</h3></li>
+                    <li class="cs-item"><h3 class="cs-h3">Montague</h3></li>
+                    <li class="cs-item"><h3 class="cs-h3">Ringgold</h3></li>
+                    <li class="cs-item"><h3 class="cs-h3">Forestburg</h3></li>
+                    <li class="cs-item"><h3 class="cs-h3">Stoneburg</h3></li>
+                </ul>
+            </div>
+
+            <!-- Wise County -->
+            <div class="cs-group">
+                <div class="cs-content">
+                    <div class="cs-flex">
+                        <span class="cs-topper">South on US 287</span>
+                        <h2 class="cs-title"><a href="/web-design-wise-county-texas/">Wise County</a></h2>
+                    </div>
+                    <p class="cs-text">
+                        Websites and local SEO for trades and small businesses from Decatur to Bridgeport.
+                    </p>
+                </div>
+                <ul class="cs-card-group">
+                    <li class="cs-item"><h3 class="cs-h3"><a href="/web-design-decatur-texas/" class="cs-item-link">Decatur</a></h3></li>
+                    <li class="cs-item"><h3 class="cs-h3"><a href="/bridgeport-web-design/" class="cs-item-link">Bridgeport</a></h3></li>
+                    <li class="cs-item"><h3 class="cs-h3">Alvord</h3></li>
+                    <li class="cs-item"><h3 class="cs-h3">Chico</h3></li>
+                    <li class="cs-item"><h3 class="cs-h3">Boyd</h3></li>
+                    <li class="cs-item"><h3 class="cs-h3">Rhome</h3></li>
+                    <li class="cs-item"><h3 class="cs-h3">Runaway Bay</h3></li>
+                    <li class="cs-item"><h3 class="cs-h3">Paradise</h3></li>
+                </ul>
+            </div>
+
+            <!-- Cooke County -->
+            <div class="cs-group">
+                <div class="cs-content">
+                    <div class="cs-flex">
+                        <span class="cs-topper">East on US 82</span>
+                        <h2 class="cs-title"><a href="/web-design-cooke-county-texas/">Cooke County</a></h2>
+                    </div>
+                    <p class="cs-text">
+                        Gainesville and the towns west of it along US 82 and south on I-35.
+                    </p>
+                </div>
+                <ul class="cs-card-group">
+                    <li class="cs-item"><h3 class="cs-h3"><a href="/web-designer-gainesville-texas/" class="cs-item-link">Gainesville</a></h3></li>
+                    <li class="cs-item"><h3 class="cs-h3"><a href="/web-design-muenster-texas/" class="cs-item-link">Muenster</a></h3></li>
+                    <li class="cs-item"><h3 class="cs-h3">Lindsay</h3></li>
+                    <li class="cs-item"><h3 class="cs-h3">Valley View</h3></li>
+                </ul>
+            </div>
+
+            <!-- Wichita County -->
+            <div class="cs-group">
+                <div class="cs-content">
+                    <div class="cs-flex">
+                        <span class="cs-topper">Up US 287</span>
+                        <h2 class="cs-title"><a href="/web-design-wichita-county-texas/">Wichita County</a></h2>
+                    </div>
+                    <p class="cs-text">
+                        Red Moon helps Wichita Falls area businesses show what they do and make it easy to call.
+                    </p>
+                </div>
+                <ul class="cs-card-group">
+                    <li class="cs-item"><h3 class="cs-h3"><a href="/web-design-wichita-falls-texas/" class="cs-item-link">Wichita Falls</a></h3></li>
+                    <li class="cs-item"><h3 class="cs-h3"><a href="/web-design-burkburnett-texas/" class="cs-item-link">Burkburnett</a></h3></li>
+                    <li class="cs-item"><h3 class="cs-h3"><a href="/web-design-iowa-park-texas/" class="cs-item-link">Iowa Park</a></h3></li>
+                    <li class="cs-item"><h3 class="cs-h3">Electra</h3></li>
+                </ul>
+            </div>
+
+            <!-- Nearby Counties -->
+            <div class="cs-group">
+                <div class="cs-content">
+                    <div class="cs-flex">
+                        <span class="cs-topper">Close to Home</span>
+                        <h2 class="cs-title">Nearby Counties Red Moon Serves</h2>
+                    </div>
+                    <p class="cs-text">
+                        If your town is not listed, call or text <a href="tel:+1{{ client.phoneForTel }}">{{ client.phoneFormatted }}</a>. Red Moon still wants to hear from you.
+                    </p>
+                </div>
+                <ul class="cs-card-group cs-county-group">
+                    <li class="cs-item">
+                        <h3 class="cs-h3"><a href="/web-design-clay-county-texas/" class="cs-item-link">Clay County</a></h3>
+                        <p class="cs-item-text"><a href="/web-design-henrietta-texas/">Henrietta</a>, Petrolia, and Byers</p>
+                    </li>
+                    <li class="cs-item">
+                        <h3 class="cs-h3"><a href="/web-design-jack-county-texas/" class="cs-item-link">Jack County</a></h3>
+                        <p class="cs-item-text"><a href="/web-design-jacksboro-texas/">Jacksboro</a> and Bryson</p>
+                    </li>
+                    <li class="cs-item">
+                        <h3 class="cs-h3"><a href="/web-design-denton-county-texas/" class="cs-item-link">Denton County</a></h3>
+                        <p class="cs-item-text">Denton, Sanger, and Krum</p>
+                    </li>
+                </ul>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!--             Distance and Services            -->
+    <!-- ============================================ -->
+
+    <section id="area-info">
+        <div class="cs-container">
+            <div class="cs-column">
+                <h2 class="cs-title">Do You Need to Be Close to Bowie?</h2>
+                <p class="cs-text">
+                    No. Red Moon takes on businesses anywhere in North Texas and elsewhere in the U.S. You deal with Jerad directly, wherever you are.
+                </p>
+            </div>
+            <div class="cs-column">
+                <h2 class="cs-title">What Red Moon Does in Every Area</h2>
+                <ul class="cs-ul">
+                    <li class="cs-li"><a href="/web-design/" class="cs-link">Web Design</a>: hand-coded websites made for phones first.</li>
+                    <li class="cs-li"><a href="/web-design-pricing/" class="cs-link">Local Presence</a>: starting at $150 a month, $0 down, up to 10 pages.</li>
+                    <li class="cs-li"><a href="/local-seo/" class="cs-link">Local SEO</a>: Google profile work and new pages each month, from $750 a month.</li>
+                    <li class="cs-li"><a href="/web-design-pricing/" class="cs-link">Ownership</a>: $2,500 plus $20 a month hosting.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    {% include 'sections/cta.html' %}
+
+{% endblock %}

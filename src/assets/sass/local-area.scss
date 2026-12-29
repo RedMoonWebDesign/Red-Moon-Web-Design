@@ -1,0 +1,103 @@
+/* Local text and town block for location pages */
+#area-local {
+    padding: var(--sectionPadding);
+
+    .cs-container {
+        max-width: 48rem;
+        margin: auto;
+    }
+
+    .cs-text {
+        margin-bottom: 1rem;
+    }
+
+    a {
+        color: var(--primary);
+        text-decoration: underline;
+    }
+}
+
+#area-towns {
+    padding: var(--sectionPadding);
+
+    .cs-container {
+        max-width: 80rem;
+        margin: auto;
+        text-align: center;
+    }
+
+    .cs-title {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .cs-card-group {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 1rem;
+        margin: 0;
+        padding: 0;
+    }
+
+    .cs-item {
+        list-style: none;
+        box-sizing: border-box;
+        width: 100%;
+        padding: 1.5rem 1rem;
+        background-color: #f7f7f7;
+        border-radius: 0.25rem;
+    }
+
+    .cs-h3 {
+        font-size: 1.125rem;
+        font-weight: 500;
+        margin: 0;
+        color: var(--headerColor);
+
+        a {
+            font-size: inherit;
+            color: inherit;
+            text-decoration: underline;
+            text-decoration-color: var(--primary);
+            text-decoration-thickness: 2px;
+            text-underline-offset: 0.2em;
+        }
+    }
+}
+
+@media only screen and (min-width: 48rem) {
+    #area-towns .cs-item {
+        width: calc((100% - 2rem) / 3);
+    }
+}
+
+body.dark-mode #area-towns {
+    .cs-title {
+        color: var(--bodyTextColorWhite);
+    }
+
+    .cs-item {
+        background-color: var(--medium);
+    }
+
+    .cs-h3 {
+        color: var(--bodyTextColorWhite);
+    }
+}
+
+body.dark-mode #area-local {
+    .cs-title,
+    .cs-text {
+        color: var(--bodyTextColorWhite);
+    }
+
+    a {
+        color: var(--secondaryLight);
+    }
+}
+
+/* Keeps the hero H1 from ending on a single word */
+#hero-1351 .cs-title {
+    text-wrap: balance;
+}
